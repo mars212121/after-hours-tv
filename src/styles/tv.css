@@ -1,0 +1,1045 @@
+/* 10-foot TV Stage Styles — designed for 1280×720 up to 4K living rooms */
+
+.tv-shell {
+  position: relative;
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  padding: clamp(1rem, 2.2vh, 1.75rem) clamp(1.25rem, 3vw, 2.75rem);
+  gap: clamp(0.85rem, 1.8vh, 1.4rem);
+}
+
+.tv-shell.boom-active {
+  animation: boomShake 0.45s ease;
+}
+
+/* Confetti overlay canvas */
+#confetti-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Floating live emoji reactions */
+.tv-reactions-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 30;
+}
+
+.floating-reaction {
+  position: absolute;
+  bottom: -20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  animation: floatUp 3.2s cubic-bezier(0.18, 0.72, 0.35, 1) forwards;
+}
+
+.floating-reaction .react-emoji {
+  font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+}
+
+.floating-reaction .react-name {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: rgba(18, 16, 14, 0.85);
+  color: var(--ink-cream);
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+}
+
+/* Minimal top bar */
+.tv-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  z-index: 15;
+}
+
+.tv-top-left,
+.tv-top-right {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.tv-room-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: var(--surface-walnut);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-sand);
+}
+
+.tv-room-chip strong {
+  color: var(--accent-marigold);
+  letter-spacing: 0.18em;
+  font-size: 1.05rem;
+}
+
+.tv-round-tag {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink-cream);
+  background-color: var(--surface-walnut-elev);
+  border: 1px solid var(--border-subtle);
+  padding: 0.46rem 0.8rem;
+  border-radius: var(--radius-sm);
+}
+
+.tv-status-tag {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-sand);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-chartreuse);
+}
+
+.status-dot.warn {
+  background-color: var(--accent-marigold);
+}
+
+.status-dot.connecting {
+  background-color: var(--accent-orange);
+}
+
+.tv-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-walnut);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-cream);
+}
+
+.tv-icon-btn:hover {
+  background-color: var(--surface-walnut-elev);
+  border-color: var(--border-strong);
+}
+
+/* Mini QR Popover for late joiners */
+.tv-qr-popover {
+  position: fixed;
+  top: 4.5rem;
+  left: 1.5rem;
+  z-index: 50;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: var(--shadow-lift);
+}
+
+.tv-qr-popover .qr-frame {
+  width: 170px;
+  height: 170px;
+}
+
+.tv-stage {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+/* ── Lobby ── */
+.tv-lobby {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2.8vw, 2.5rem);
+  align-items: stretch;
+}
+
+.lobby-qr-panel {
+  padding: clamp(1.35rem, 2.5vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+}
+
+.qr-frame {
+  background-color: var(--surface-paper);
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  width: clamp(185px, 21vh, 235px);
+  height: clamp(185px, 21vh, 235px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+}
+
+.qr-frame svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.lobby-code-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-sand);
+}
+
+.lobby-code-big {
+  font-family: var(--font-mono);
+  font-size: clamp(2.8rem, 5vw, 3.9rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  color: var(--accent-marigold);
+  padding-left: 0.2em;
+}
+
+.lobby-url {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-sand);
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  line-height: 1.4;
+}
+
+.lobby-right {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.1rem;
+  min-height: 0;
+}
+
+.lobby-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.lobby-header h1 {
+  font-size: clamp(2.3rem, 4.2vw, 3.5rem);
+  font-weight: 800;
+}
+
+.lobby-header p {
+  color: var(--ink-sand);
+  margin-top: 0.35rem;
+  font-size: 1rem;
+}
+
+.lobby-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  grid-auto-rows: max-content;
+  gap: 0.75rem;
+  align-content: start;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.roster-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--surface-walnut);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  position: relative;
+}
+
+.roster-card .avatar-badge {
+  width: 44px;
+  height: 44px;
+}
+
+.roster-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.roster-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roster-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-sand);
+  text-transform: uppercase;
+  margin-top: 0.12rem;
+}
+
+.roster-meta.vip {
+  color: var(--accent-marigold);
+}
+
+.roster-kick {
+  color: var(--ink-muted);
+  font-size: 1rem;
+  padding: 0.2rem 0.35rem;
+  border-radius: 6px;
+}
+
+.roster-kick:hover {
+  color: var(--accent-crimson);
+  background-color: rgba(230, 57, 70, 0.14);
+}
+
+.roster-empty {
+  grid-column: 1 / -1;
+  padding: 2rem;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--ink-sand);
+  font-size: 1.05rem;
+}
+
+.lobby-controls {
+  padding: 1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.toggle-group {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.chip-btn {
+  padding: 0.45rem 0.82rem;
+  border-radius: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background-color: var(--bg-obsidian);
+  border: 1px solid var(--border-subtle);
+  color: var(--ink-sand);
+  transition: all 0.14s ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--border-strong);
+  color: var(--ink-cream);
+}
+
+.chip-btn.active {
+  background-color: var(--ink-cream);
+  color: var(--ink-dark);
+  border-color: var(--ink-cream);
+}
+
+.chip-btn.mode-active {
+  background-color: var(--surface-walnut-elev);
+  color: var(--ink-cream);
+  border-color: var(--border-strong);
+}
+
+/* ── Shared Round Timer & Prompt Stage ── */
+.tv-round-wrap {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(0.9rem, 2vh, 1.5rem);
+  min-height: 0;
+}
+
+.tv-timer-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tv-mode-label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mode-accent);
+  white-space: nowrap;
+}
+
+.tv-timer-track {
+  flex: 1;
+  height: 8px;
+  background-color: rgba(247, 239, 228, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.tv-timer-fill {
+  height: 100%;
+  background-color: var(--mode-accent);
+  transition: width 0.25s linear;
+}
+
+.tv-timer-num {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  min-width: 3ch;
+  text-align: right;
+  color: var(--ink-cream);
+}
+
+.tv-timer-num.urgent {
+  color: var(--accent-crimson);
+}
+
+.tv-prompt-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(1.4rem, 3vh, 2.75rem) clamp(1.5rem, 4vw, 3.5rem);
+  gap: clamp(0.85rem, 2vh, 1.4rem);
+  min-height: 0;
+}
+
+.tv-prompt-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2rem, 4.4vw, 3.7rem);
+  line-height: 1.09;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+  color: var(--ink-cream);
+}
+
+.tv-prompt-sub {
+  font-size: clamp(1rem, 1.7vw, 1.28rem);
+  color: var(--ink-sand);
+  max-width: 48ch;
+  line-height: 1.45;
+}
+
+/* Lock-in avatar strip */
+.tv-lockin-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.lockin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.78rem 0.42rem 0.45rem;
+  border-radius: 12px;
+  background-color: var(--surface-walnut);
+  border: 1px solid var(--border-subtle);
+  opacity: 0.45;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.lockin-chip.done {
+  opacity: 1;
+  transform: translateY(-2px);
+  border-color: var(--mode-accent);
+}
+
+.lockin-chip .avatar-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.lockin-chip span {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* ── Round Intro ── */
+.tv-intro {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1.1rem;
+  padding: 2rem;
+}
+
+.intro-stripe {
+  width: 84px;
+  height: 8px;
+  border-radius: 4px;
+  background-color: var(--mode-accent);
+}
+
+.intro-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-sand);
+}
+
+.intro-title {
+  font-size: clamp(3.3rem, 7.6vw, 6.2rem);
+  font-weight: 800;
+  color: var(--ink-cream);
+}
+
+.intro-tagline {
+  font-size: clamp(1.25rem, 2.3vw, 1.8rem);
+  font-weight: 600;
+  color: var(--mode-accent);
+}
+
+.intro-rule {
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: var(--ink-sand);
+  max-width: 54ch;
+  line-height: 1.48;
+}
+
+/* ── Callout banner (drinks / penalties) ── */
+.tv-callout {
+  align-self: center;
+  background-color: var(--surface-walnut-elev);
+  border-left: 5px solid var(--accent-marigold);
+  padding: 0.85rem 1.4rem;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 1.8vw, 1.38rem);
+  font-weight: 700;
+  color: var(--ink-cream);
+  max-width: 68ch;
+  text-align: center;
+}
+
+/* ── Most Likely To Reveal Bars ── */
+.mlt-bars {
+  width: min(860px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+.mlt-row {
+  display: grid;
+  grid-template-columns: 185px 1fr 78px;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.mlt-who {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.08rem;
+}
+
+.mlt-who .avatar-badge {
+  width: 38px;
+  height: 38px;
+}
+
+.mlt-track {
+  height: 34px;
+  background-color: rgba(247, 239, 228, 0.07);
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.mlt-fill {
+  height: 100%;
+  border-radius: 9px;
+  transition: width 0.55s cubic-bezier(0.18, 0.9, 0.25, 1);
+}
+
+.mlt-votes {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: right;
+  color: var(--ink-cream);
+}
+
+/* ── Hot Takes Split Room ── */
+.ht-split {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+.ht-col {
+  padding: 1.2rem 1.35rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-walnut);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+}
+
+.ht-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+}
+
+.ht-col.agree .ht-col-head {
+  color: var(--accent-teal);
+}
+
+.ht-col.bs .ht-col-head {
+  color: var(--accent-crimson);
+}
+
+.ht-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.mini-player-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.36rem 0.65rem 0.36rem 0.38rem;
+  border-radius: 10px;
+  background-color: var(--bg-obsidian);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.mini-player-tag .avatar-badge {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+}
+
+.ht-quips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 0.5rem;
+  max-width: 980px;
+}
+
+.quip-note {
+  background-color: var(--surface-paper);
+  color: var(--ink-dark);
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.02rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* ── NHIE Suspense Count & Expose ── */
+.nhie-big-counts {
+  display: flex;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+  justify-content: center;
+}
+
+.nhie-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.nhie-num {
+  font-family: var(--font-mono);
+  font-size: clamp(4.2rem, 9vw, 7rem);
+  font-weight: 800;
+  line-height: 0.95;
+}
+
+.nhie-stat.guilty .nhie-num {
+  color: var(--accent-crimson);
+}
+
+.nhie-stat.angel .nhie-num {
+  color: var(--accent-teal);
+}
+
+.nhie-label {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-sand);
+}
+
+/* ── Truth or Dare Hot Seat ── */
+.tod-spotlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.tod-hotseat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.95rem;
+  background-color: var(--surface-walnut-elev);
+  border: 1px solid var(--border-strong);
+  padding: 0.85rem 1.5rem 0.85rem 0.95rem;
+  border-radius: 18px;
+}
+
+.tod-hotseat-badge .avatar-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+}
+
+.tod-hotseat-badge strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+}
+
+.tod-hotseat-badge span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-marigold);
+}
+
+.tod-verdict-meter {
+  width: min(640px, 100%);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-mono);
+  font-weight: 800;
+}
+
+.tod-meter-bar {
+  height: 22px;
+  border-radius: 99px;
+  background-color: rgba(247, 239, 228, 0.08);
+  overflow: hidden;
+  display: flex;
+}
+
+/* ── Fast Categories Bomb ── */
+.bomb-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(1rem, 2.2vh, 1.65rem);
+}
+
+.bomb-core {
+  width: clamp(185px, 26vh, 250px);
+  height: clamp(185px, 26vh, 250px);
+  border-radius: 50%;
+  background-color: var(--surface-walnut-elev);
+  border: 6px solid var(--accent-chartreuse);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+  animation: bombPulse 1.15s ease-in-out infinite;
+  transition: border-color 0.25s ease;
+}
+
+.bomb-core.warm {
+  border-color: var(--accent-marigold);
+  animation-duration: 0.65s;
+}
+
+.bomb-core.critical {
+  border-color: var(--accent-crimson);
+  background-color: #2f1416;
+  animation: bombCritical 0.28s ease-in-out infinite;
+}
+
+.bomb-core .avatar-badge {
+  width: 72px;
+  height: 72px;
+}
+
+.bomb-holder-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.bomb-bs-banner {
+  background-color: var(--accent-crimson);
+  color: var(--ink-cream);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  padding: 0.55rem 1.35rem;
+  border-radius: 10px;
+}
+
+/* ── Leaderboard ── */
+.tv-leaderboard {
+  width: min(820px, 100%);
+  margin: 0 auto;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.78rem;
+}
+
+.lb-row {
+  display: grid;
+  grid-template-columns: 52px 52px 1fr auto auto;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem 1.1rem;
+  background-color: var(--surface-walnut);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.lb-row.rank-1 {
+  border-color: var(--accent-marigold);
+  background-color: #261f16;
+}
+
+.lb-rank {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--ink-sand);
+}
+
+.lb-row.rank-1 .lb-rank {
+  color: var(--accent-marigold);
+}
+
+.lb-row .avatar-badge {
+  width: 44px;
+  height: 44px;
+}
+
+.lb-name {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.lb-delta {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.lb-delta.pos {
+  color: var(--accent-chartreuse);
+}
+
+.lb-delta.neg {
+  color: var(--accent-crimson);
+}
+
+.lb-score {
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  font-weight: 800;
+  min-width: 5ch;
+  text-align: right;
+}
+
+/* ── Finale Podium & Awards ── */
+.tv-finale {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1rem, 2.2vh, 1.75rem);
+  overflow-y: auto;
+}
+
+.podium-grid {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.15rem;
+  width: min(760px, 100%);
+}
+
+.podium-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  text-align: center;
+}
+
+.podium-col .avatar-badge {
+  width: 68px;
+  height: 68px;
+}
+
+.podium-block {
+  width: 100%;
+  border-radius: 16px 16px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem;
+  font-family: var(--font-mono);
+  font-weight: 800;
+  background-color: var(--surface-walnut-elev);
+  border: 1px solid var(--border-strong);
+}
+
+.podium-col.first .podium-block {
+  height: 132px;
+  background-color: #2c2214;
+  border-color: var(--accent-marigold);
+}
+
+.podium-col.second .podium-block {
+  height: 98px;
+}
+
+.podium-col.third .podium-block {
+  height: 76px;
+}
+
+.awards-grid {
+  width: min(1040px, 100%);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.award-card {
+  padding: 0.85rem;
+  background-color: var(--surface-walnut);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.award-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.award-winner {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.04rem;
+}
+
+.award-blurb {
+  font-size: 0.78rem;
+  color: var(--ink-sand);
+}
+
+@media (max-width: 900px) {
+  .tv-shell {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .tv-lobby {
+    grid-template-columns: 1fr;
+  }
+  .ht-split {
+    grid-template-columns: 1fr;
+  }
+  .awards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

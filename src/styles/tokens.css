@@ -1,0 +1,46 @@
+/* After Hours: Late-Night Velvet Cocktail Lounge × Brutalist Editorial TV Show */
+
+:root {
+  /* Core Surfaces */
+  --bg-obsidian: #12100e;
+  --surface-walnut: #1c1815;
+  --surface-walnut-elev: #25201b;
+  --surface-walnut-hover: #2e2721;
+  --surface-paper: #f7efe4;
+
+  /* Ink */
+  --ink-cream: #f7efe4;
+  --ink-sand: #b7aa9a;
+  --ink-muted: #84776a;
+  --ink-dark: #14110f;
+
+  /* Hairlines & Depth */
+  --border-subtle: rgba(247, 239, 228, 0.11);
+  --border-strong: rgba(247, 239, 228, 0.22);
+  --shadow-card: 0 18px 44px rgba(0, 0, 0, 0.48), 0 2px 0 rgba(247, 239, 228, 0.05) inset;
+  --shadow-lift: 0 26px 64px rgba(0, 0, 0, 0.58);
+  --shadow-btn: 0 6px 0 rgba(0, 0, 0, 0.45);
+
+  /* Editorial Game-Show Accents (Zero Purple/Violet) */
+  --accent-crimson: #e63946;
+  --accent-crimson-dark: #b3222e;
+  --accent-orange: #ff6b35;
+  --accent-marigold: #ffb703;
+  --accent-teal: #2ec4b6;
+  --accent-chartreuse: #b5e48c;
+  --accent-coral: #ff6b6b;
+
+  /* Active round override (updated dynamically per mode) */
+  --mode-accent: var(--accent-crimson);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+}

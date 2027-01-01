@@ -1,0 +1,373 @@
+/* Mobile-first Phone Controller Styles — thumb-friendly, 16px+ inputs, >=52px targets */
+
+.phone-shell {
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0.9rem 1rem calc(1.25rem + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.phone-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.phone-me {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.phone-me .avatar-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.phone-me-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phone-score {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--accent-marigold);
+}
+
+.phone-banner {
+  background-color: #2f1a15;
+  border: 1px solid rgba(255, 107, 53, 0.45);
+  color: var(--ink-cream);
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.phone-card {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+.phone-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mode-accent);
+}
+
+.phone-heading {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.phone-sub {
+  font-size: 0.95rem;
+  color: var(--ink-sand);
+  line-height: 1.45;
+}
+
+.phone-timer-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.phone-timer-track {
+  flex: 1;
+  height: 6px;
+  background-color: rgba(247, 239, 228, 0.1);
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.phone-timer-fill {
+  height: 100%;
+  background-color: var(--mode-accent);
+  transition: width 0.25s linear;
+}
+
+.phone-timer-text {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.95rem;
+  min-width: 3ch;
+  text-align: right;
+}
+
+/* Inputs — always 16px+ to prevent iOS auto-zoom */
+.phone-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.phone-field label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-sand);
+}
+
+.phone-input,
+.phone-textarea {
+  width: 100%;
+  background-color: var(--bg-obsidian);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-cream);
+}
+
+.phone-input.code {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  letter-spacing: 0.28em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--accent-marigold);
+}
+
+.phone-textarea {
+  min-height: 76px;
+  resize: none;
+}
+
+/* Avatar picker grid */
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.avatar-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.55rem 0.25rem;
+  border-radius: 12px;
+  background-color: var(--bg-obsidian);
+  border: 2px solid transparent;
+  min-height: 64px;
+}
+
+.avatar-option .avatar-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.avatar-option.selected {
+  border-color: var(--accent-marigold);
+  background-color: var(--surface-walnut-elev);
+}
+
+/* Voting lists on phone */
+.vote-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.vote-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.78rem 0.85rem;
+  min-height: 58px;
+  border-radius: 14px;
+  background-color: var(--surface-walnut-elev);
+  border: 1px solid var(--border-subtle);
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.vote-btn:active {
+  transform: scale(0.97);
+}
+
+.vote-btn.picked {
+  border-color: var(--mode-accent);
+  background-color: #2c231c;
+}
+
+.vote-btn .avatar-badge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+
+/* Big binary choice buttons */
+.choice-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.choice-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.big-choice-btn {
+  min-height: 76px;
+  border-radius: 16px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  border: 2px solid transparent;
+  transition: transform 0.12s ease;
+}
+
+.big-choice-btn span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  opacity: 0.82;
+}
+
+.big-choice-btn:active {
+  transform: scale(0.97);
+}
+
+.big-choice-btn.selected {
+  border-color: var(--ink-cream);
+}
+
+.big-choice-btn.teal {
+  background-color: var(--accent-teal);
+  color: var(--ink-dark);
+}
+
+.big-choice-btn.crimson {
+  background-color: var(--accent-crimson);
+  color: var(--ink-cream);
+}
+
+.big-choice-btn.gold {
+  background-color: var(--accent-marigold);
+  color: var(--ink-dark);
+}
+
+/* Pass-the-Bomb giant button */
+.bomb-pass-btn {
+  width: 100%;
+  min-height: 160px;
+  border-radius: 24px;
+  background-color: var(--accent-crimson);
+  color: var(--ink-cream);
+  font-family: var(--font-display);
+  font-size: 2.15rem;
+  font-weight: 800;
+  box-shadow: 0 10px 0 var(--accent-crimson-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  animation: bombCritical 0.5s ease-in-out infinite;
+}
+
+.bomb-pass-btn:active {
+  transform: translateY(6px);
+  box-shadow: 0 4px 0 var(--accent-crimson-dark);
+}
+
+.bomb-pass-btn.bs-blocked {
+  background-color: var(--accent-marigold);
+  color: var(--ink-dark);
+  box-shadow: 0 10px 0 #b88200;
+  animation: none;
+}
+
+/* Persistent emoji reaction bar */
+.reaction-bar {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.45rem;
+  padding: 0.5rem;
+  background-color: var(--surface-walnut);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  margin-top: auto;
+}
+
+.reaction-btn {
+  height: 50px;
+  border-radius: 10px;
+  background-color: var(--surface-walnut-elev);
+  font-size: 1.45rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reaction-btn:active {
+  transform: scale(0.88);
+  background-color: var(--surface-walnut-hover);
+}
+
+/* VIP action box */
+.vip-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.waiting-box {
+  text-align: center;
+  padding: 1.6rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.waiting-box strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.phone-error {
+  color: var(--accent-coral);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
